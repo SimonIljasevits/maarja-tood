@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ülesanne: Pildiformaadid</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f4; color: #222; }
+    h1 { font-size: 24px; }
+    h2 { margin-top: 30px; }
+    .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .card { background: white; border: 1px solid #ddd; border-radius: 10px; padding: 16px; }
+    .card img { max-width: 100%; height: auto; display: block; margin-bottom: 10px; border: 1px solid #ccc; }
+    .meta { font-size: 14px; color: #555; }
+    a { color: #0066cc; }
+  </style>
+</head>
+<body>
+  <h1>Ülesanne: Pildiformaadid (JPG, PNG, PNG-mitte läbipaistev, WebP, SVG)</h1>
+
+  <p><strong>Juhised:</strong></p>
+  <ol>
+    <li>Võta üks enda loodud svg smaili pilt ja pane see Figmasse.</li>
+    <li>Ekspordi see viies formaadis: <strong>JPG</strong>, <strong>PNG (läbipaistev)</strong>, <strong>PNG (mitte läbipaistev)</strong>, <strong>WebP</strong>, <strong>SVG</strong>.</li>
+    <li>Sisesta pildid allolevatesse <code>&lt;img&gt;</code> elementidesse (asenda <code>src</code> väärtus oma failiga, nt <code>pilt.png</code>).</li>
+    <li>Lisa faili suurus kilobaitides (KB) <br>
+      <em>1 KB = 1024 B</em></li>
+    <li>Järjesta kaardid suuruse järgi (väiksemast suuremani).</li>
+  </ol>
+
+  <h2>Ekspordi juhend Figmas</h2>
+  <ul>
+    <li>Vali kujund ja kasuta menüüd <em>File → Export</em> või <em>Right click → Export</em>.</li>
+    <li>Figma eksportimise kohta loe lähemalt: <a href="https://help.figma.com/hc/en-us/articles/360040450314-Exporting-assets" target="_blank">Figma Export juhend</a>.</li>
+    <li>WebP eksportimiseks kasuta Figma pluginat: <a href="https://www.figma.com/community/plugin/1181873200384736932/webp-exporter" target="_blank">WebP Exporter plugin</a>.</li>
+  </ul>
+
+  <h2>Lisainfo pildiformaatide kohta</h2>
+  <ul>
+    <li><strong>JPG:</strong> rasterformaat, kasutab lossy kompressiooni, sobib fotode ja taustapiltide jaoks.</li>
+    <li><strong>PNG (läbipaistev):</strong> rasterformaat, lossless, toetab alfakanalit, sobib ikoonide ja logode jaoks.</li>
+    <li><strong>PNG (mitte läbipaistev):</strong> rasterformaat, lossless ilma alfakanalita, sobib kui läbipaistvust pole vaja.</li>
+    <li><strong>WebP:</strong> kaasaegne rasterformaat, toetab nii lossy kui lossless kompressiooni, läbipaistvust ja animatsioone. <br>
+      Rohkem infot: <a href="https://www.adobe.com/creativecloud/file-types/image/raster/webp-file.html#how-to-open-a-webp-file" target="_blank">Adobe selgitus WebP kohta</a></li>
+    <li><strong>SVG:</strong> vektorformaat, salvestab kujundi matemaatilise kirjelduse, sobib ikoonide, logode ja animatsioonide jaoks.</li>
+  </ul>
+
+  <h2>Pildid (järjestatud suuruse järgi: väiksemast suuremani)</h2>
+  <div class="container">
+    <div class="card">
+      <h3>SVG</h3>
+      <img src="pilt.svg" alt="SVG versioon">
+      <p class="meta">Faili suurus: 2.37 KB</p>
+    </div>
+
+    <div class="card">
+      <h3>WebP</h3>
+      <img src="pilt.webp" alt="WebP versioon">
+      <p class="meta">Faili suurus: 48.26 KB</p>
+    </div>
+
+    <div class="card">
+      <h3>JPG</h3>
+      <img src="pilt.jpg" alt="JPG versioon">
+      <p class="meta">Faili suurus: 283.11 KB</p>
+    </div>
+
+    <div class="card">
+      <h3>PNG (läbipaistev)</h3>
+      <img src="pilt-labi.png" alt="PNG läbipaistev versioon">
+      <p class="meta">Faili suurus: 296.89 KB</p>
+    </div>
+
+    <div class="card">
+      <h3>PNG (mitte läbipaistev)</h3>
+      <img src="pilt-mitte.png" alt="PNG mitte läbipaistev versioon">
+      <p class="meta">Faili suurus: 432.01 KB</p>
+    </div>
+  </div>
+</body>
+</html>

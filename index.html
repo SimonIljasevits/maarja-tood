@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maarja tööd</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    main {
+      width: 100%;
+      max-width: 680px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    p.subtitle {
+      margin: 0 0 28px;
+      color: #475569;
+      font-size: 16px;
+    }
+    .works {
+      display: grid;
+      gap: 14px;
+    }
+    a.work-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #0f172a;
+      background: #f8fafc;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+    }
+    a.work-card:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+    .work-title {
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .work-arrow {
+      font-size: 18px;
+      color: #2563eb;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Maarja tööd</h1>
+    <p class="subtitle">Vali töö, mida vaadata:</p>
+
+    <div class="works">
+      <a class="work-card" href="./pildiformaadid/index.html">
+        <span class="work-title">Pildifaili formaadid ja suuruse optimeerimine</span>
+        <span class="work-arrow">→</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
