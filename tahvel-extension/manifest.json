@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Tahvel — Maarja teema",
+  "version": "1.0",
+  "description": "Kujundab Tahvli (tahvel.edu.ee) puhta sinakashalli teema, CSS-muutujate ja peidetud üleliigsete elementidega.",
+  "content_scripts": [
+    {
+      "matches": ["https://tahvel.edu.ee/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
