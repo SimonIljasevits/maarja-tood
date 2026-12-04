@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leia sobiv domeen — Domeenipood</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body class="bg-white d-flex flex-column min-vh-100">
+
+  <!-- Stepper Header -->
+  <header class="bg-light border-bottom pt-3">
+    <div class="container">
+      <div class="row g-0 text-center">
+        <div class="col-4">
+          <a href="./index.html" class="d-flex align-items-center justify-content-center gap-2 py-3 px-2 bg-white border border-bottom-0 rounded-top text-decoration-none text-dark fw-bold">
+            <span class="badge rounded-pill bg-dark text-white">1</span>
+            <span>Leia domeen</span>
+          </a>
+        </div>
+        <div class="col-4">
+          <a href="./andmed.html" class="d-flex align-items-center justify-content-center gap-2 py-3 px-2 text-decoration-none text-secondary">
+            <span class="badge rounded-pill border border-secondary text-secondary">2</span>
+            <span>Sisesta kontaktandmed</span>
+          </a>
+        </div>
+        <div class="col-4">
+          <a href="./kinnitus.html" class="d-flex align-items-center justify-content-center gap-2 py-3 px-2 text-decoration-none text-secondary">
+            <span class="badge rounded-pill border border-secondary text-secondary">3</span>
+            <span>Maksa ja hakka kasutama</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container my-5 flex-grow-1" style="max-width: 960px;">
+    <h1 class="display-5 fw-normal mb-3">Leia sobiv domeen</h1>
+    <p class="text-body-secondary mb-4">
+      Domeeninimi peab olema 1–63 märki pikk, sisaldama ainult tähti (a–z, ä, ö, ü, õ, š, ž), numbreid (0–9) ja sidekriipsu (mitte alguses ega lõpus). Nimi peab olema unikaalne, mitte rikkuma kaubamärgiõigusi ega olema vastuolus heade tavadega.
+    </p>
+
+    <!-- Search & Period Card -->
+    <div class="card bg-light border mb-4">
+      <div class="card-body p-4">
+        <p class="fw-bold mb-3">Domeenipoest on praegu võimalik osta domeene ainult .ee tippdomeenile.</p>
+
+        <form action="./andmed.html" method="get">
+          <div class="input-group input-group-lg mb-3">
+            <input type="text" class="form-control" placeholder="Sisesta soovitud domeeninimi" aria-label="Domeeninimi" value="minudomeen">
+            <span class="input-group-text bg-dark text-white border-dark">.ee</span>
+            <button class="btn btn-primary text-uppercase fw-semibold px-4" type="button">Kontrolli saadavust</button>
+          </div>
+
+          <div class="row g-3 align-items-center mb-3">
+            <div class="col-sm-6 col-md-4">
+              <select class="form-select" aria-label="Vali periood">
+                <option value="" disabled>Vali periood</option>
+                <option value="6k">6 kuud</option>
+                <option value="1a" selected>1 aasta</option>
+                <option value="2a">2 aastat</option>
+                <option value="3a">3 aastat</option>
+                <option value="4a">4 aastat</option>
+                <option value="5a">5 aastat</option>
+                <option value="6a">6 aastat</option>
+                <option value="7a">7 aastat</option>
+                <option value="8a">8 aastat</option>
+                <option value="9a">9 aastat</option>
+                <option value="10a">10 aastat</option>
+              </select>
+            </div>
+            <div class="col-sm-6 col-md-8">
+              <span class="fst-italic text-body-secondary fs-5">8.00 € + km</span>
+            </div>
+          </div>
+
+          <div class="alert alert-success d-flex justify-content-between align-items-center mb-0" role="alert">
+            <div>
+              <strong>minudomeen.ee</strong> on saadaval!
+            </div>
+            <span class="badge bg-success">Lisatud tellimusse</span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Selected Domains (Multiple Domains Support) -->
+    <div class="card border mb-4">
+      <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+        <span>Valitud domeenid (2)</span>
+        <span class="text-muted small">Võid lisada mitu domeeni</span>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>minudomeen.ee</strong>
+            <span class="text-muted ms-2">1 aasta</span>
+          </div>
+          <span class="fw-semibold">8.00 € + km</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>teinedomeen.ee</strong>
+            <span class="text-muted ms-2">2 aastat</span>
+          </div>
+          <span class="fw-semibold">16.00 € + km</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Primary CTA -->
+    <a href="./andmed.html" class="btn btn-primary btn-lg w-100 text-uppercase fw-semibold py-3">
+      Edasi andmeid sisestama &rarr;
+    </a>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light border-top py-3 mt-auto">
+    <div class="container text-center text-muted">
+      domeenipood.ee
+    </div>
+  </footer>
+
+</body>
+</html>
