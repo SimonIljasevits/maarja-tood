@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veebiarenduse Memoriin — Maarja tööd</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 720px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    .hidden { display: none !important; }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: #475569;
+      font-size: 15px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #2563eb;
+    }
+
+    .btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: #1d4ed8; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hud span strong { color: #2563eb; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      height: 110px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #eff6ff;
+      color: #2563eb;
+      font-weight: 700;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover:not(.flipped):not(.matched) {
+      transform: translateY(-2px);
+      border-color: #2563eb;
+    }
+
+    .card.flipped {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #2563eb;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .card.matched {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: default;
+    }
+
+    .result-box {
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .result-stats {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      margin: 20px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-label { font-size: 12px; color: #64748b; }
+    .stat-value { font-size: 20px; font-weight: 700; color: #0f172a; }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 14px;
+      color: #475569;
+      text-decoration: none;
+    }
+
+    .back-link:hover { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- Avavaade -->
+    <section id="startScreen">
+      <h1>Veebiarenduse Memoriin</h1>
+      <p class="subtitle">Leia omavahel sobivad mõisted ja nende tähendused võimalikult kiiresti!</p>
+      <div class="input-row">
+        <input type="text" id="playerName" placeholder="Sisesta oma nimi..." maxlength="24">
+        <button class="btn" type="button" onclick="startGame()">Mängi</button>
+      </div>
+      <a class="back-link" href="../index.html">&larr; Tagasi tööde juurde</a>
+    </section>
+
+    <!-- Mänguvaade -->
+    <section id="gameScreen" class="hidden">
+      <div class="hud">
+        <span>Mängija: <strong id="hudName">-</strong></span>
+        <span>Skoor: <strong id="hudScore">0</strong></span>
+        <span>Käike: <strong id="hudMoves">0</strong></span>
+        <span>Aeg: <strong id="hudTime">0s</strong></span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- Game Over / Võiduvaade -->
+    <section id="endScreen" class="hidden result-box">
+      <h1>Tubli töö!</h1>
+      <p class="subtitle" id="endMessage">Leidsid kõik paarid!</p>
+      <div class="result-stats">
+        <div>
+          <div class="stat-label">Skoor</div>
+          <div class="stat-value" id="finalScore">0</div>
+        </div>
+        <div>
+          <div class="stat-label">Käike</div>
+          <div class="stat-value" id="finalMoves">0</div>
+        </div>
+        <div>
+          <div class="stat-label">Aeg</div>
+          <div class="stat-value" id="finalTime">0s</div>
+        </div>
+      </div>
+      <div class="input-row" style="justify-content: center;">
+        <button class="btn" type="button" onclick="startGame()">Mängi uuesti</button>
+        <a class="btn btn-secondary" href="../index.html" style="text-decoration: none;">Avalehele</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const pairs = [
+      { id: 1, a: "HTML", b: "Lehe struktuur" },
+      { id: 2, a: "CSS", b: "Kujundus ja stiil" },
+      { id: 3, a: "Flexbox", b: "Paigutus reas/veerus" },
+      { id: 4, a: "UX", b: "Kasutajakogemus" },
+      { id: 5, a: ":hover", b: "Hiirega üle libistamine" },
+      { id: 6, a: "Responsive", b: "Kohandub ekraaniga" }
+    ];
+
+    let cards = [];
+    let flipped = [];
+    let matchedCount = 0;
+    let score = 0;
+    let moves = 0;
+    let seconds = 0;
+    let timer = null;
+    let locked = false;
+
+    function startGame() {
+      const nameInput = document.getElementById("playerName").value.trim() || "Mängija";
+      document.getElementById("hudName").textContent = nameInput;
+
+      score = 0;
+      moves = 0;
+      seconds = 0;
+      matchedCount = 0;
+      flipped = [];
+      locked = false;
+
+      document.getElementById("hudScore").textContent = "0";
+      document.getElementById("hudMoves").textContent = "0";
+      document.getElementById("hudTime").textContent = "0s";
+
+      cards = [];
+      pairs.forEach(p => {
+        cards.push({ pairId: p.id, text: p.a });
+        cards.push({ pairId: p.id, text: p.b });
+      });
+      cards.sort(() => Math.random() - 0.5);
+
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      cards.forEach((item, index) => {
+        const el = document.createElement("div");
+        el.className = "card";
+        el.textContent = "?";
+        el.dataset.index = index;
+        el.onclick = () => flipCard(el, item);
+        grid.appendChild(el);
+      });
+
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("endScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
+
+      clearInterval(timer);
+      timer = setInterval(() => {
+        seconds++;
+        document.getElementById("hudTime").textContent = seconds + "s";
+      }, 1000);
+    }
+
+    function flipCard(el, item) {
+      if (locked || el.classList.contains("flipped") || el.classList.contains("matched")) return;
+
+      el.classList.add("flipped");
+      el.textContent = item.text;
+      flipped.push({ el, item });
+
+      if (flipped.length === 2) {
+        moves++;
+        document.getElementById("hudMoves").textContent = moves;
+        locked = true;
+
+        const [first, second] = flipped;
+        if (first.item.pairId === second.item.pairId) {
+          first.el.classList.add("matched");
+          second.el.classList.add("matched");
+          score += 100;
+          matchedCount++;
+          document.getElementById("hudScore").textContent = score;
+          flipped = [];
+          locked = false;
+
+          if (matchedCount === pairs.length) {
+            endGame();
+          }
+        } else {
+          score = Math.max(0, score - 10);
+          document.getElementById("hudScore").textContent = score;
+          setTimeout(() => {
+            first.el.classList.remove("flipped");
+            second.el.classList.remove("flipped");
+            first.el.textContent = "?";
+            second.el.textContent = "?";
+            flipped = [];
+            locked = false;
+          }, 750);
+        }
+      }
+    }
+
+    function endGame() {
+      clearInterval(timer);
+      const name = document.getElementById("hudName").textContent;
+      document.getElementById("endMessage").textContent = `${name}, leidsid kõik ${pairs.length} paari!`;
+      document.getElementById("finalScore").textContent = score;
+      document.getElementById("finalMoves").textContent = moves;
+      document.getElementById("finalTime").textContent = seconds + "s";
+
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("endScreen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
