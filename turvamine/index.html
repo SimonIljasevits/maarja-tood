@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Turvamine — tegevusloa taotlus (ümberkujundus)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Külgmenüü">
+      <div class="brand">
+        <span class="brand-badge">TTJA</span>
+        <span class="brand-name">Majandustegevuse register</span>
+      </div>
+
+      <nav class="side-nav">
+        <div class="nav-group">
+          <p class="nav-label">Minu töölaud</p>
+          <a href="#" class="nav-item active">Pooleli taotlused</a>
+          <a href="#" class="nav-item">Minu majandustegevusteated</a>
+          <a href="#" class="nav-item">Minu load</a>
+          <a href="#" class="nav-item">Minu teavitused</a>
+          <a href="#" class="nav-item">Kontaktandmed</a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">Otsingud ja info</p>
+          <a href="#" class="nav-item">Kiirotsingud</a>
+          <a href="#" class="nav-item">Otsingud</a>
+          <a href="#" class="nav-item">Teate- ja loakohustusega tegevusalad</a>
+          <a href="#" class="nav-item">Riigilõivu tasumine</a>
+          <a href="#" class="nav-item">Oluline info &amp; Abi</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" class="back-link">← Tagasi tööde valikusse</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Tegevusloa taotlus</p>
+          <h1>Turvamine — tegevusloa taotlus</h1>
+        </div>
+      </header>
+
+      <!-- Ettevõtja andmed -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Ettevõtja andmed</h2>
+        </div>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Ettevõtja nimi</span>
+            <span class="info-value">Ettevõte OÜ</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Registrikood</span>
+            <span class="info-value">14125018</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kontaktandmed -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Kontaktandmed</h2>
+          <button type="button" class="btn btn-secondary btn-sm">Muuda kontaktandmeid</button>
+        </div>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Telefon</span>
+            <span class="info-value">+372 5331 0874</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Mobiil</span>
+            <span class="info-value muted">Pole lisatud</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">E-post</span>
+            <span class="info-value">mail@mail.ee</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Veebileht</span>
+            <span class="info-value muted">Pole lisatud</span>
+          </div>
+          <div class="info-item full-width">
+            <span class="info-label">Ametlik aadress</span>
+            <span class="info-value">Pärnu mnt 57a, Tallinn</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sammud -->
+      <nav class="stepper" aria-label="Taotluse sammud">
+        <div class="step active">
+          <span class="step-num">1</span>
+          <span class="step-title">Üldandmed</span>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <span class="step-title">Seotud isikud</span>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <span class="step-title">Turvajuht</span>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <span class="step-title">Riigilõiv</span>
+        </div>
+      </nav>
+
+      <!-- Vorm -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Üldandmed</h2>
+        </div>
+
+        <form class="form-body">
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" checked />
+              <span>Tegevusega alustatakse loa väljastamisel</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" checked />
+              <span>Tähtajatu</span>
+            </label>
+          </div>
+
+          <div class="form-field">
+            <label for="comment">Taotleja kommentaar</label>
+            <textarea id="comment" rows="3" placeholder="Lisa soovi korral täpsustav kommentaar..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="phone">Taotluse esitaja telefon <span class="required">*</span></label>
+              <input id="phone" type="tel" placeholder="+372 5XXX XXXX" required />
+            </div>
+            <div class="form-field">
+              <label for="email">Taotluse esitaja e-post <span class="required">*</span></label>
+              <input id="email" type="email" placeholder="nimi@ettevote.ee" required />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost">Tagasi</button>
+            <div class="actions-right">
+              <button type="button" class="btn btn-secondary">Salvesta mustand</button>
+              <button type="submit" class="btn btn-primary">Järgmine samm →</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <footer class="page-footer">
+        <p>Tarbijakaitse ja Tehnilise Järelevalve Amet · register@ttja.ee · tel 668 7080</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
