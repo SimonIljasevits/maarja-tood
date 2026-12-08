@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="img/hero.jpg" />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1376.webp 1376w" imagesizes="100vw" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -39,7 +39,10 @@
 
   <main id="sisu">
     <section class="hero">
-      <img class="hero-bg" src="img/hero.jpg" alt="" />
+      <picture>
+        <source type="image/webp" srcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1376.webp 1376w" sizes="100vw" />
+        <img class="hero-bg" src="img/hero-1024.jpg" srcset="img/hero-640.jpg 640w, img/hero-1024.jpg 1024w, img/hero-1376.jpg 1376w" sizes="100vw" alt="" width="1376" height="768" fetchpriority="high" decoding="async" />
+      </picture>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-inner">
         <p class="eyebrow">Uus pagarikoda Tallinnas</p>
@@ -90,7 +93,10 @@
         <div class="grid">
           <article class="card">
             <div class="card-img">
-              <img src="img/juuretisesai.jpg" alt="Lõigatud juuretisesai õhulise sisuga" loading="lazy" width="600" height="600" />
+              <picture>
+                <source type="image/webp" srcset="img/juuretisesai-400.webp 400w, img/juuretisesai-800.webp 800w" sizes="(max-width: 575px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 36px), 270px" />
+                <img src="img/juuretisesai-400.jpg" srcset="img/juuretisesai-400.jpg 400w, img/juuretisesai-800.jpg 800w" sizes="(max-width: 575px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 36px), 270px" alt="Lõigatud juuretisesai õhulise sisuga" loading="lazy" decoding="async" width="800" height="800" />
+              </picture>
               <span class="tag">Leib</span>
             </div>
             <div class="card-body">
@@ -102,7 +108,10 @@
 
           <article class="card">
             <div class="card-img">
-              <img src="img/rukkileib.jpg" alt="Viilutatud seemnetega rukkileib" loading="lazy" width="600" height="600" />
+              <picture>
+                <source type="image/webp" srcset="img/rukkileib-400.webp 400w, img/rukkileib-800.webp 800w" sizes="(max-width: 575px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 36px), 270px" />
+                <img src="img/rukkileib-400.jpg" srcset="img/rukkileib-400.jpg 400w, img/rukkileib-800.jpg 800w" sizes="(max-width: 575px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 36px), 270px" alt="Viilutatud seemnetega rukkileib" loading="lazy" decoding="async" width="800" height="800" />
+              </picture>
               <span class="tag">Leib</span>
             </div>
             <div class="card-body">
@@ -114,7 +123,10 @@
 
           <article class="card">
             <div class="card-img">
-              <img src="img/kardemonisolm.jpg" alt="Kardemonisõlmed pärlsuhkruga" loading="lazy" width="600" height="600" />
+              <picture>
+                <source type="image/webp" srcset="img/kardemonisolm-400.webp 400w, img/kardemonisolm-800.webp 800w" sizes="(max-width: 575px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 36px), 270px" />
+                <img src="img/kardemonisolm-400.jpg" srcset="img/kardemonisolm-400.jpg 400w, img/kardemonisolm-800.jpg 800w" sizes="(max-width: 575px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 36px), 270px" alt="Kardemonisõlmed pärlsuhkruga" loading="lazy" decoding="async" width="800" height="800" />
+              </picture>
               <span class="tag">Saiake</span>
             </div>
             <div class="card-body">
@@ -126,7 +138,10 @@
 
           <article class="card">
             <div class="card-img">
-              <img src="img/croissant.jpg" alt="Kuldsed võicroissantid lähivaates" loading="lazy" width="600" height="600" />
+              <picture>
+                <source type="image/webp" srcset="img/croissant-400.webp 400w, img/croissant-800.webp 800w" sizes="(max-width: 575px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 36px), 270px" />
+                <img src="img/croissant-400.jpg" srcset="img/croissant-400.jpg 400w, img/croissant-800.jpg 800w" sizes="(max-width: 575px) calc(100vw - 48px), (max-width: 1024px) calc(50vw - 36px), 270px" alt="Kuldsed võicroissantid lähivaates" loading="lazy" decoding="async" width="800" height="800" />
+              </picture>
               <span class="tag">Saiake</span>
             </div>
             <div class="card-body">
@@ -142,7 +157,10 @@
     <section id="meist" class="section section-warm">
       <div class="container about">
         <figure class="about-img">
-          <img src="img/pagarikoda.jpg" alt="Pagari käed vormimas taignat" loading="lazy" width="800" height="1000" />
+          <picture>
+            <source type="image/webp" srcset="img/pagarikoda-500.webp 500w, img/pagarikoda-1000.webp 896w" sizes="(max-width: 767px) calc(100vw - 48px), 500px" />
+            <img src="img/pagarikoda-500.jpg" srcset="img/pagarikoda-500.jpg 500w, img/pagarikoda-1000.jpg 896w" sizes="(max-width: 767px) calc(100vw - 48px), 500px" alt="Pagari käed vormimas taignat" loading="lazy" decoding="async" width="896" height="1200" />
+          </picture>
         </figure>
         <div class="about-text">
           <p class="eyebrow eyebrow-dark">Meie lugu</p>
