@@ -3,110 +3,195 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kuldne Koorik — Juuretiseleib &amp; Pagarikoda</title>
+  <title>Kuldne Koorik — Juuretiseleib &amp; Pagarikoda Tallinnas</title>
+  <meta name="description" content="Kuldne Koorik on uus käsitööpagarikoda Tallinnas. Aeglaselt kääritatud juuretiseleib, värsked saiakesed ja hea kohv igal hommikul." />
+  <meta name="theme-color" content="#2c1e16" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍞</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="img/hero.jpg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#sisu">Liigu sisu juurde</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#">Kuldne Koorik</a>
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">✺</span>
+        Kuldne Koorik
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Ava menüü">
+        <span></span>
+      </label>
+
       <nav class="nav" aria-label="Põhimenüü">
         <a href="#tooted">Menüü</a>
         <a href="#meist">Meist</a>
         <a href="#kontakt">Külasta meid</a>
-        <a href="../index.html">← Kõik tööd</a>
+        <a class="nav-cta" href="#kontakt">Telli ette</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="sisu">
     <section class="hero">
+      <img class="hero-bg" src="img/hero.jpg" alt="" />
+      <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <p class="eyebrow">Värske ahjust igal hommikul</p>
-        <h1>Ehtne juuretisega leib ja soojad saiakesed</h1>
+        <p class="eyebrow">Uus pagarikoda Tallinnas</p>
+        <h1>Ehtne juuretiseleib, küpsetatud aeglaselt</h1>
         <p class="hero-text">
-          Küpsetame aeglaselt kääritatud juuretiseleiba, krõbedaid sarvesaiu ja kaneelirulle kohalikust jahust. Tule haara hommikukohv ja värske päts kaasa!
+          24 tundi kääritatud leivad, võised saiakesed ja hea kohv. Iga päts valmib käsitsi kohalikust jahust — ilma kiirpärmi ja lisaaineteta.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#tooted">Vaata tänast valikut</a>
-          <a class="btn btn-outline" href="#kontakt">Lahtiolekuajad</a>
+          <a class="btn btn-ghost" href="#kontakt">Lahtiolekuajad →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Miks Kuldne Koorik">
+      <div class="container features-inner">
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">⏳</span>
+          <div>
+            <h3>24 h kääritamine</h3>
+            <p>Aeg annab leivale sügava maitse ja teeb selle kergemini seeditavaks.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">🌾</span>
+          <div>
+            <h3>Kohalik jahu</h3>
+            <p>Kasutame Eesti talunike kivijahvatatud rukki- ja nisujahu.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="feature-icon" aria-hidden="true">🔥</span>
+          <div>
+            <h3>Iga päev värske</h3>
+            <p>Esimesed pätsid tulevad ahjust juba kell 07:00.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="tooted" class="section">
       <div class="container">
-        <h2>Meie lemmikud ahjust</h2>
+        <div class="section-head">
+          <p class="eyebrow eyebrow-dark">Meie menüü</p>
+          <h2>Lemmikud otse ahjust</h2>
+        </div>
+
         <div class="grid">
           <article class="card">
-            <span class="tag">Leib</span>
-            <h3>Klassikaline juuretisesai</h3>
-            <p>24 tundi kääritatud krõbeda kooriku ja pehme sisuga nisujuuretise päts.</p>
-            <p class="price">4.80 €</p>
+            <div class="card-img">
+              <img src="img/juuretisesai.jpg" alt="Lõigatud juuretisesai õhulise sisuga" loading="lazy" width="600" height="600" />
+              <span class="tag">Leib</span>
+            </div>
+            <div class="card-body">
+              <h3>Klassikaline juuretisesai</h3>
+              <p>Krõbe koorik, niiske ja õhuline sisu. Meie kõige populaarsem päts.</p>
+              <p class="price">4,80 €</p>
+            </div>
           </article>
 
           <article class="card">
-            <span class="tag">Leib</span>
-            <h3>Seemnetega rukkileib</h3>
-            <p>Tummine käsitöörukkileib päevalille-, kõrvitsa- ja linaseemnetega.</p>
-            <p class="price">5.20 €</p>
+            <div class="card-img">
+              <img src="img/rukkileib.jpg" alt="Viilutatud seemnetega rukkileib" loading="lazy" width="600" height="600" />
+              <span class="tag">Leib</span>
+            </div>
+            <div class="card-body">
+              <h3>Seemnetega rukkileib</h3>
+              <p>Tummine rukkileib päevalille-, kõrvitsa- ja linaseemnetega.</p>
+              <p class="price">5,20 €</p>
+            </div>
           </article>
 
           <article class="card">
-            <span class="tag">Saiake</span>
-            <h3>Kardemonisõlm</h3>
-            <p>Võine pärmitaigen värskelt jahvatatud kardemoni ja pärlsuhkruga.</p>
-            <p class="price">3.20 €</p>
+            <div class="card-img">
+              <img src="img/kardemonisolm.jpg" alt="Kardemonisõlmed pärlsuhkruga" loading="lazy" width="600" height="600" />
+              <span class="tag">Saiake</span>
+            </div>
+            <div class="card-body">
+              <h3>Kardemonisõlm</h3>
+              <p>Võine pärmitaigen värskelt jahvatatud kardemoni ja pärlsuhkruga.</p>
+              <p class="price">3,20 €</p>
+            </div>
           </article>
 
           <article class="card">
-            <span class="tag">Saiake</span>
-            <h3>Võicroissant</h3>
-            <p>Kihiline ja õhuline prantsuse stiilis sarvesai ehtsa taluvõiga.</p>
-            <p class="price">3.00 €</p>
+            <div class="card-img">
+              <img src="img/croissant.jpg" alt="Kuldsed võicroissantid lähivaates" loading="lazy" width="600" height="600" />
+              <span class="tag">Saiake</span>
+            </div>
+            <div class="card-body">
+              <h3>Võicroissant</h3>
+              <p>Kihiline prantsuse stiilis sarvesai ehtsa taluvõiga.</p>
+              <p class="price">3,00 €</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <section id="meist" class="section section-warm">
-      <div class="container about-box">
-        <div>
+      <div class="container about">
+        <figure class="about-img">
+          <img src="img/pagarikoda.jpg" alt="Pagari käed vormimas taignat" loading="lazy" width="800" height="1000" />
+        </figure>
+        <div class="about-text">
+          <p class="eyebrow eyebrow-dark">Meie lugu</p>
           <h2>Aeglane käsitöö, aus maitse</h2>
           <p>
-            Meie pagarikoda sai alguse armastusest päris juuretise vastu. Me ei kasuta kiirkergitajaid ega lisaaineid — ainult jahu, vesi, sool, aeg ja soe ahi.
+            Kuldne Koorik sai alguse ühest vanast juuretisest ja suurest armastusest päris leiva vastu. Me ei kiirusta — iga tainas saab nii palju aega, kui ta vajab.
           </p>
+          <p>
+            Meie leivas on ainult neli koostisosa: jahu, vesi, sool ja aeg. Tule vaata, kuidas see valmib, ja võta kaasa veel soe päts.
+          </p>
+          <a class="btn btn-primary" href="#kontakt">Tule külla</a>
         </div>
       </div>
     </section>
 
     <section id="kontakt" class="section">
-      <div class="container contact-grid">
-        <div class="contact-card">
-          <h3>Asukoht</h3>
-          <p>Pagaritee 12, Tallinn</p>
-          <p class="muted">Astu läbi hommikukohvile!</p>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow-dark">Külasta meid</p>
+          <h2>Ootame sind hommikukohvile</h2>
         </div>
-        <div class="contact-card">
-          <h3>Lahtiolekuajad</h3>
-          <p>T–R: 07:30 – 18:00</p>
-          <p>L–P: 08:30 – 16:00 (E suletud)</p>
-        </div>
-        <div class="contact-card">
-          <h3>Kontakt</h3>
-          <p>tere@kuldnekoorik.ee</p>
-          <p>+372 5550 1234</p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Asukoht</h3>
+            <p>Pagaritee 12, Tallinn</p>
+            <p class="muted">Tasuta parkimine hoovis</p>
+          </div>
+          <div class="contact-card">
+            <h3>Lahtiolekuajad</h3>
+            <dl class="hours">
+              <dt>T–R</dt><dd>07:30 – 18:00</dd>
+              <dt>L–P</dt><dd>08:30 – 16:00</dd>
+              <dt>E</dt><dd>suletud</dd>
+            </dl>
+          </div>
+          <div class="contact-card">
+            <h3>Kontakt</h3>
+            <p><a href="mailto:tere@kuldnekoorik.ee">tere@kuldnekoorik.ee</a></p>
+            <p><a href="tel:+37255501234">+372 5550 1234</a></p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Kuldne Koorik Pagarikoda</p>
+    <div class="container footer-inner">
+      <p class="brand brand-footer">Kuldne Koorik</p>
+      <p>© 2026 Kuldne Koorik Pagarikoda · Pagaritee 12, Tallinn</p>
     </div>
   </footer>
 </body>
